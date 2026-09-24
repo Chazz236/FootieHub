@@ -23,7 +23,7 @@ In recreational soccer, teams change every week. Without a formal league structu
 
 I built **FootieHub** to bridge the gap between casual play and professional-grade analytics. I wanted to move beyond simple win/loss records to uncover the **hidden dynamics** of the pitch:
 * **Teammate Synergy:** Identifying which combinations of players yield the highest goal contributions.
-* **Performance Trends:** Visualizing personal growth and "market value" over time.
+* **Performance Trends:** Visualizing personal growth and a custom, weighted "market value" gimmick stat over time.
 * **Data Integrity:** Building a reliable system to track goals, assists, and clean sheets across ever-changing team rosters.
 
 This project was a deep dive into **relational data modeling** and **interactive data visualization**, ensuring that every match outcome and scoring contribution is captured as actionable, structured data.
@@ -72,7 +72,7 @@ This project was a deep dive into **relational data modeling** and **interactive
 ### Player & Match Management
 - Dynamic Next.js URL routing
 - Global player & match directories
-- Responsive CRUD entry
+- Responsive create, read, and update functionality
 - Multi-year data archiving
 
 </td>
@@ -81,7 +81,7 @@ This project was a deep dive into **relational data modeling** and **interactive
 ### Player Comparison Tool
 - 3-player side-by-side benchmarking
 - Dynamic best-stat highlighting
-- Comparative market value trends
+- Comparative "market value" trends
 
 ### Teammate Synergy Tracking
 - Relational scorer-assister mapping
@@ -153,7 +153,7 @@ FootieHub/
 │   ├── mysql.js             # Core database connection pool with Promises
 │   ├── players.js           # Transactional player logging
 │   ├── stats.js             # Aggregations for Win% and G/A
-│   └── teammates.js         # Relational mapping for assister-scorer pairs
+│   ├── teammates.js         # Relational mapping for assister-scorer pairs
 │   └── transferValues.js    # Historical market value trend queries
 │
 ├── public/                  # Asset directory (match event icons)
@@ -172,9 +172,24 @@ FootieHub/
 
 ### Data Architecture & Logic
 - Architecting a **relational MySQL schema** for complex scorer-assister synergies
-- Developing a **custom valuation algorithm** to calculate dynamic market fluctuations
+- Developing a custom **weighted "market value" gimmick stat** based on player and match performance
 - Implementing **advanced SQL JOINs** for multi-year stat aggregation and filtering
 - Managing **connection pooling** with **mysql2** for high-performance data retrieval
+
+#### Market Value Formula
+
+The "market value" is a custom weighted stat that changes after each match based on individual and team performance. The calculation is:
+
+```text
+Value Change =
+  (Goals × $1,000,000)
++ (Assists × $500,000)
++ (Win × $4,000,000)
+- (Loss × $4,000,000)
++ (Draw × $750,000)
++ (Goal Difference × $500,000)
++ (Clean Sheet × $2,500,000)
+```
 
 ### UI/UX & Data Visualization
 - Visualizing high-density sports analytics with **Chart.js**
