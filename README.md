@@ -2,7 +2,7 @@
 
 # FootieHub
 
-### Advanced Analytics for Grassroots Football
+**Match tracking and player analytics for pickup and recreational soccer.**
 
 [![Next.js](https://img.shields.io/badge/Next.js-15-black?style=flat&logo=next.js&logoColor=white)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=flat&logo=react&logoColor=black)](https://react.dev/)
@@ -11,174 +11,44 @@
 [![Chart.js](https://img.shields.io/badge/Chart.js-4.4-FF6384?style=flat&logo=chart.js&logoColor=white)](https://www.chartjs.org/)
 [![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat&logo=docker&logoColor=white)](https://www.docker.com/)
 
-**A high-performance Next.js application built to transform recreational soccer data into player and team insights.**
-
----
+![FootieHub Homepage](_assets/Home.PNG)
 
 </div>
 
-## Why I Built This
+## Overview
 
-In recreational soccer, teams change every week. Without a formal league structure, individual contributions often go unrecorded, and "who makes the team better" remains a matter of opinion. 
+In casual pickup games, captains pick new teams every session, making it hard to track individual impact beyond basic win/loss records. **FootieHub** is a full-stack web application built to track stats across rotating, mixed rosters and surface which players perform best together.
 
-I built **FootieHub** to bridge the gap between casual play and professional-grade analytics. I wanted to move beyond simple win/loss records to uncover the **hidden dynamics** of the pitch:
-* **Teammate Synergy:** Identifying which combinations of players yield the highest goal contributions.
-* **Performance Trends:** Visualizing personal growth and a custom, weighted "market value" gimmick stat over time.
-* **Data Integrity:** Building a reliable system to track goals, assists, and clean sheets across ever-changing team rosters.
+Because pickup games aren't recorded with full event-by-event match logs, the app is designed around minimal match input: you log **team lineups, goals, and assists**, and FootieHub automatically derives final scores, goal differentials, clean sheets, and cross-team teammate synergy.
 
-This project was a deep dive into **relational data modeling** and **interactive data visualization**, ensuring that every match outcome and scoring contribution is captured as actionable, structured data.
+---
+
+## Key Features
+
+- **Match & Roster Management:** Create, view, and update match records with custom team assignments, goal scorers, and assisters, plus browse historical match logs filtered by year.
+- **Player Profiles & Leaderboards:** Track goals, assists, G/A per game, win percentage, and clean sheets across "All-Time" or seasonal views with Chart.js breakdowns.
+- **Teammate Synergy Analysis:** Identify top assister-scorer pairs, assist distributions, and scatter-plot correlations showing how players perform when paired on the same side.
+- **Side-by-Side Player Comparison:** Compare up to 3 players simultaneously with automatic best-stat highlighting and historical market value trend lines.
 
 ---
 
 ## Screenshots
 
-| Homepage |
-|-----------|
-| ![Screenshot of the Homepage](_assets/Home.PNG) |
+| Players Directory | Individual Player Profile |
+| :---: | :---: |
+| ![Players Table](_assets/Players.PNG) | ![Individual Player Profile](_assets/Individual%20Player.png) |
 
-| Players | Individual Player |
-|-------|-----------|
-| ![Screenshot of the sortable Players Table](_assets/Players.PNG) | ![Screenshot of the sortable Players Table](_assets/Individual%20Player.png) |
-
-| Compare | Teammate Performance |
-|----------|--------------|
-| ![Screenshot of the Player Comparison Tool](_assets/Compare.PNG) | ![Screenshot of the Teammate Performance Page](_assets/Teammate%20Dynamics.PNG) |
+| Player Comparison | Teammate Synergy |
+| :---: | :---: |
+| ![Player Comparison Tool](_assets/Compare.PNG) | ![Teammate Performance Page](_assets/Teammate%20Dynamics.PNG) |
 
 ---
 
-## Skills Demonstrated
+## Technical Highlights
 
-| Domain | Technologies & Concepts |
-|--------|-------------------------|
-| **Frontend** | React 19, Next.js 15, Client/Server Components, Tailwind CSS |
-| **Data Visualization** | Chart.js, Interactive Event Handling, Time-Series Visualization |
-| **Backend & Logic** | Node.js, Docker, Server-Side Rendering, Error Handling, Data Access Object Pattern |
-| **Database** | MySQL, Relational Schema Design, Many-to-Many Relationships, Data Aggregation |
-
----
-
-## Features
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-### Performance Analytics
-- Real-time G/A & Win% aggregation
-- "All-Time" vs. Seasonal filtering
-- Automated clean sheet attribution
-- Dynamic doughnut chart snapshots
-
-### Player & Match Management
-- Dynamic Next.js URL routing
-- Global player & match directories
-- Responsive create, read, and update functionality
-- Multi-year data archiving
-
-</td>
-<td width="50%" valign="top">
-
-### Player Comparison Tool
-- 3-player side-by-side benchmarking
-- Dynamic best-stat highlighting
-- Comparative "market value" trends
-
-### Teammate Synergy Tracking
-- Relational scorer-assister mapping
-- Success-correlation scatter plots
-- Assist distribution analytics
-- Multi-factor teammate ranking
-
-</td>
-</tr>
-</table>
-
----
-
-## Quick Start
-
-### Prerequisites
-
-- **Docker Desktop** ([Download](https://www.docker.com/products/docker-desktop/)) - Make sure it's **running**
-- Ports 3000 and 3306 available
-
-### Setup and Launch
-
-```bash
-# Clone the repository
-git clone https://github.com/Chazz236/FootieHub.git
-cd FootieHub
-
-# Copy the environment example file (for Windows, use copy instead of cp)
-cp .env.example .env
-
-# Start all services
-docker compose up --build
-```
-
-### Access the Application
-
-| Service | URL | Description |
-|---------|-----|-------------|
-| **Frontend** | http://localhost:3000 | Next.js application |
-| **Database** | localhost:3306 | MySQL Server |
-
----
-
-## Project Structure
-
-```
-FootieHub/
-├── README.md
-├── Dockerfile
-├── compose.yml
-│
-├── src/app/
-│   ├── addMatch/            # Add match to db
-│   ├── addPlayer/           # Add player to db
-│   ├── compare/             # Compare player stats
-│   ├── teammate/            # Synergy & contribution analysis
-│   ├── matches/             # View all matches or by year
-│   │   ├── [id]/            # View individual match details
-│   ├── players/             # View all players and stats
-│   │   ├── [id]/            # View individual player details
-│   └── components/          # Reusable UI cards and charts
-│
-├── src/lib/              
-│   ├── actions/             # Adding matches and players
-│   └── data/                # Server-side data fetching & processing
-│
-├── src/db/
-│   ├── matches.js           # Transactional match logging    
-│   ├── mysql.js             # Core database connection pool with Promises
-│   ├── players.js           # Transactional player logging
-│   ├── stats.js             # Aggregations for Win% and G/A
-│   ├── teammates.js         # Relational mapping for assister-scorer pairs
-│   └── transferValues.js    # Historical market value trend queries
-│
-├── public/                  # Asset directory (match event icons)
-└── _assets/                 # Documentation assets (README, screenshots)
-```
-
----
-
-## What I Learned
-
-### Modern Web Engineering
-- Building a server-first application with **Next.js 15** and **React 19**
-- Implementing **Server Actions** to handle complex data mutations and state transitions
-- Orchestrating **atomic database updates** across multiple tables using **Node.js Promises**
-- Designing a **Data Access Object pattern** to decouple SQL from backend
-
-### Data Architecture & Logic
-- Architecting a **relational MySQL schema** for complex scorer-assister synergies
-- Developing a custom **weighted "market value" gimmick stat** based on player and match performance
-- Implementing **advanced SQL JOINs** for multi-year stat aggregation and filtering
-- Managing **connection pooling** with **mysql2** for high-performance data retrieval
-
-#### Market Value Formula
-
-The "market value" is a custom weighted stat that changes after each match based on individual and team performance. The calculation is:
+- **Relational Schema for Rotating Lineups:** Modeled many-to-many player-match relationships in MySQL so individual stats, clean sheets, and scorer-assister connections stay accurate even when players switch teams every game.
+- **Data Access Layer & Server Actions:** Built with Next.js 15 App Router and React 19, decoupling SQL queries into modular `src/db` files backed by a `mysql2` connection pool and transactional match inserts.
+- **SQL Aggregations & Custom Valuation Formula:** Wrote multi-table SQL `JOIN` aggregations for seasonal filtering and implemented a weighted "Market Value" metric to track player form over time:
 
 ```text
 Value Change =
@@ -191,7 +61,68 @@ Value Change =
 + (Clean Sheet × $2,500,000)
 ```
 
-### UI/UX & Data Visualization
-- Visualizing high-density sports analytics with **Chart.js**
-- Implementing **dynamic routes** for individual player and match profiles
-- Optimizing **layout composition** for data-heavy tables and statistics grids
+---
+
+## Project Structure
+
+```text
+FootieHub/
+├── README.md
+├── Dockerfile
+├── compose.yml
+│
+├── src/app/
+│   ├── addMatch/            # Add match to db
+│   ├── addPlayer/           # Add player to db
+│   ├── compare/             # Compare player stats
+│   ├── teammate/            # Synergy & contribution analysis
+│   ├── matches/             # View all matches or by year
+│   │   └── [id]/            # View individual match details
+│   ├── players/             # View all players and stats
+│   │   └── [id]/            # View individual player details
+│   └── components/          # Reusable UI cards and charts
+│
+├── src/lib/
+│   ├── actions/             # Server Actions for adding/updating matches and players
+│   └── data/                # Server-side data fetching & processing
+│
+├── src/db/
+│   ├── matches.js           # Transactional match logging
+│   ├── mysql.js             # Core database connection pool with Promises
+│   ├── players.js           # Transactional player logging
+│   ├── stats.js             # Aggregations for Win% and G/A
+│   ├── teammates.js         # Relational mapping for assister-scorer pairs
+│   └── transferValues.js    # Historical market value trend queries
+│
+├── public/                  # Static assets (match event icons)
+└── _assets/                 # Documentation screenshots
+```
+
+---
+
+## Getting Started
+
+### Prerequisites
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) running locally
+- Ports `3000` and `3306` available
+
+### Setup and Launch
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/Chazz236/FootieHub.git
+cd FootieHub
+
+# 2. Copy the environment example file (use `copy` instead of `cp` on Windows CMD)
+cp .env.example .env
+
+# 3. Start all services
+docker compose up --build
+```
+
+### Services
+
+| Service | URL | Description |
+| :--- | :--- | :--- |
+| **Frontend** | http://localhost:3000 | Next.js web application |
+| **Database** | `localhost:3306` | MySQL 8.0 database |
